@@ -1,11 +1,10 @@
 from typing import Annotated
 
+from app.core.models import db_helper
+from app.core.repositories.question_repository import QuestionRepository
+from app.core.schemas import QuestionCreate, QuestionRead, QuestionWithAnswers
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
-
-from core.models import db_helper
-from core.repositories.question_repository import QuestionRepository
-from core.schemas import QuestionCreate, QuestionRead, QuestionWithAnswers
 
 
 class QuestionService:
@@ -27,10 +26,7 @@ class QuestionService:
     async def get_all_questions(self) -> list[QuestionRead]:
         """Получение всех вопросов (вместе с ответами)."""
         questions = await self.question_repo.get_all_questions()
-        return [
-            QuestionRead.model_validate(q)
-            for q in questions
-        ]
+        return [QuestionRead.model_validate(q) for q in questions]
 
     async def delete_question(self, question_id: int) -> bool:
         """Удаление вопроса."""

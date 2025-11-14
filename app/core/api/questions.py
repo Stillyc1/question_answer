@@ -1,10 +1,10 @@
 from typing import Annotated
 
-from fastapi import APIRouter, status, Depends, HTTPException, Path
-
-from core.config import settings
-from core.schemas import QuestionRead, QuestionCreate, QuestionWithAnswers
-from core.services.question_service import QuestionService, get_question_service
+from app.core.config import settings
+from app.core.schemas import QuestionCreate, QuestionRead, QuestionWithAnswers
+from app.core.services.question_service import (QuestionService,
+                                            get_question_service)
+from fastapi import APIRouter, Depends, HTTPException, Path, status
 
 router = APIRouter(
     prefix=settings.api.questions,
@@ -16,7 +16,7 @@ router = APIRouter(
     "/",
     response_model=list[QuestionRead],
     status_code=status.HTTP_200_OK,
-    summary="Получить список вопросов."
+    summary="Получить список вопросов.",
 )
 async def get_questions(
     question_service: Annotated[QuestionService, Depends(get_question_service)],
@@ -30,7 +30,7 @@ async def get_questions(
     "/",
     response_model=QuestionRead,
     status_code=status.HTTP_201_CREATED,
-    summary="Создать новый вопрос."
+    summary="Создать новый вопрос.",
 )
 async def create_question(
     question_data: QuestionCreate,
@@ -45,7 +45,7 @@ async def create_question(
     "/{question_id}/",
     response_model=QuestionWithAnswers,
     status_code=status.HTTP_200_OK,
-    summary="Получить вопрос и все ответы на него."
+    summary="Получить вопрос и все ответы на него.",
 )
 async def get_question_by_id(
     question_id: int,
@@ -58,13 +58,11 @@ async def get_question_by_id(
 
 
 @router.delete(
-    "/{question_id}/",
-    status_code=status.HTTP_200_OK,
-    summary="Удалить вопрос по ID."
+    "/{question_id}/", status_code=status.HTTP_200_OK, summary="Удалить вопрос по ID."
 )
 async def delete_question(
-        question_id: Annotated[int, Path(description="ID вопроса")],
-        question_service: Annotated[QuestionService, Depends(get_question_service)],
+    question_id: Annotated[int, Path(description="ID вопроса")],
+    question_service: Annotated[QuestionService, Depends(get_question_service)],
 ) -> bool:
     """Удалить вопрос по ID."""
     question = await question_service.delete_question(question_id=question_id)

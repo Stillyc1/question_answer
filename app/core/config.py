@@ -4,12 +4,14 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class RunConfig(BaseModel):
     """Настройки для запуска."""
+
     host: str = "127.0.0.1"
     port: int = 8000
 
 
 class ApiPrefix(BaseModel):
     """Настройки для префиксов."""
+
     prefix: str = "/api"
     questions: str = "/questions"
     answers: str = "/answers"
@@ -17,6 +19,7 @@ class ApiPrefix(BaseModel):
 
 class DataBaseConfig(BaseModel):
     """Настройки базы данных."""
+
     url: PostgresDsn
     echo: bool = False
     echo_pool: bool = False
@@ -35,17 +38,17 @@ class DataBaseConfig(BaseModel):
     @classmethod
     def check_asyncpg(cls, v: str | PostgresDsn) -> str | PostgresDsn:
         if isinstance(v, str) and not v.startswith("postgresql+asyncpg://"):
-            raise ValueError("DB URL must use 'postgresql+asyncpg://' for async connections")
+            raise ValueError(
+                "DB URL must use 'postgresql+asyncpg://' for async connections"
+            )
         return v
 
 
 class Settings(BaseSettings):
     """Общая конфигурация настроек."""
+
     model_config = SettingsConfigDict(
-        env_file=(
-            ".env-sample",
-            ".env"
-        ),
+        env_file=(".env-sample", ".env"),
         case_sensitive=False,
         env_nested_delimiter="__",
         env_prefix="QA__",

@@ -6,14 +6,8 @@ from .base import Base
 
 class Question(Base):
     """Модель вопроса."""
+
     __tablename__ = "questions"
 
-    text: Mapped[str] = mapped_column(
-        String(2000),
-        comment='Текст вопроса.'
-    )
-    answers = relationship(
-        "Answer",
-        back_populates="question",
-        lazy="selectin"
-    )
+    text: Mapped[str] = mapped_column(String(2000), comment="Текст вопроса.")
+    answers = relationship("Answer", back_populates="question", lazy="selectin")

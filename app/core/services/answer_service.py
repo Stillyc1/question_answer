@@ -1,19 +1,20 @@
 from typing import Annotated
 
+from app.core.models import db_helper
+from app.core.repositories import AnswerRepository
+from app.core.schemas import AnswerCreate, AnswerRead
 from fastapi import Depends, HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
-
-from core.models import db_helper
-from core.repositories import AnswerRepository
-from core.schemas import AnswerRead, AnswerCreate
 
 
 class AnswerService:
     def __init__(self, answer_repo: AnswerRepository):
         self.answer_repo = answer_repo
 
-    async def create_answer(self, question_id: int, answer_data: AnswerCreate) -> AnswerRead:
+    async def create_answer(
+        self, question_id: int, answer_data: AnswerCreate
+    ) -> AnswerRead:
         """Создание ответа, связываем ответ с конкретным вопросом."""
         try:
             result = await self.answer_repo.create_answer(
@@ -38,7 +39,7 @@ class AnswerService:
 
 
 async def get_answer_service(
-        session: Annotated[AsyncSession, Depends(db_helper.session_getter)],
+    session: Annotated[AsyncSession, Depends(db_helper.session_getter)],
 ) -> AnswerService:
     """Вспомогательная функция инициализации AnswerService."""
     answer_repo = AnswerRepository(session=session)

@@ -10,7 +10,6 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 sys.path.append(str(Path(__file__).parent.parent / "app"))
 
 from alembic import context
-
 from app.core.config import settings
 from app.core.models import Base
 

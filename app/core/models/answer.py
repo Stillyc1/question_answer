@@ -1,4 +1,4 @@
-from sqlalchemy import String, ForeignKey, Index
+from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .base import Base
@@ -6,6 +6,7 @@ from .base import Base
 
 class Answer(Base):
     """Модель ответа."""
+
     __tablename__ = "answers"
 
     question_id: Mapped[int] = mapped_column(
@@ -22,8 +23,5 @@ class Answer(Base):
         nullable=False,
         index=True,
     )
-    text: Mapped[str] = mapped_column(
-        String(2000),
-        comment='Текст ответа.'
-    )
+    text: Mapped[str] = mapped_column(String(2000), comment="Текст ответа.")
     question = relationship("Question", back_populates="answers", lazy="selectin")

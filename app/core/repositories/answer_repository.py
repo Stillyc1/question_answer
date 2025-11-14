@@ -1,7 +1,6 @@
+from app.core.models import Answer
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, delete
-
-from core.models import Answer
 
 
 class AnswerRepository:
@@ -36,8 +35,6 @@ class AnswerRepository:
         )
         if not existing.scalars().first():
             return False
-        await self._session.execute(
-            delete(Answer).where(Answer.id == answer_id)
-        )
+        await self._session.execute(delete(Answer).where(Answer.id == answer_id))
         await self._session.commit()
         return True

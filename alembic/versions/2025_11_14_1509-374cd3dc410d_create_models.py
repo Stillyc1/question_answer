@@ -8,9 +8,9 @@ Create Date: 2025-11-14 15:09:11.059937
 
 from typing import Sequence, Union
 
-from alembic import op
 import sqlalchemy as sa
 
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = "374cd3dc410d"
@@ -67,9 +67,7 @@ def upgrade() -> None:
         ["question_id"],
         unique=False,
     )
-    op.create_index(
-        op.f("ix_answers_user_id"), "answers", ["user_id"], unique=False
-    )
+    op.create_index(op.f("ix_answers_user_id"), "answers", ["user_id"], unique=False)
     # ### end Alembic commands ###
 
 
