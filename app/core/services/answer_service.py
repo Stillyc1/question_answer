@@ -1,13 +1,12 @@
 from typing import Annotated
 
 from fastapi import Depends, HTTPException
-from fastapi.exceptions import ResponseValidationError
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.models import db_helper
-from repositories.answer_repository import AnswerRepository
-from schemas import AnswerRead, AnswerCreate
+from core.repositories import AnswerRepository
+from core.schemas import AnswerRead, AnswerCreate
 
 
 class AnswerService:

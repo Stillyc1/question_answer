@@ -1,8 +1,5 @@
-from dotenv import load_dotenv
 from pydantic import BaseModel, PostgresDsn, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
-load_dotenv(override=True)
 
 
 class RunConfig(BaseModel):
@@ -45,10 +42,14 @@ class DataBaseConfig(BaseModel):
 class Settings(BaseSettings):
     """Общая конфигурация настроек."""
     model_config = SettingsConfigDict(
-        env_file=(".env-sample", ".env"),
+        env_file=(
+            ".env-sample",
+            ".env"
+        ),
         case_sensitive=False,
         env_nested_delimiter="__",
-        env_prefix="QA__"
+        env_prefix="QA__",
+        extra="ignore",
     )
     run: RunConfig = RunConfig()
     api: ApiPrefix = ApiPrefix()

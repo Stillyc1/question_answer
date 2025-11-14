@@ -4,8 +4,8 @@ from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.models import db_helper
-from repositories.question_repository import QuestionRepository
-from schemas.question_schema import QuestionCreate, QuestionRead, QuestionWithAnswers
+from core.repositories.question_repository import QuestionRepository
+from core.schemas import QuestionCreate, QuestionRead, QuestionWithAnswers
 
 
 class QuestionService:

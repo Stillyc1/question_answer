@@ -4,8 +4,8 @@ from fastapi import APIRouter, Depends, Path, HTTPException
 from starlette import status
 
 from core.config import settings
-from schemas import AnswerCreate, AnswerRead
-from services.answer_service import AnswerService, get_answer_service
+from core.schemas import AnswerCreate, AnswerRead
+from core.services import AnswerService, get_answer_service
 
 router = APIRouter(
     prefix=settings.api.answers,

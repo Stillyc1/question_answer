@@ -3,8 +3,8 @@ from typing import Annotated
 from fastapi import APIRouter, status, Depends, HTTPException, Path
 
 from core.config import settings
-from schemas.question_schema import QuestionRead, QuestionCreate, QuestionWithAnswers
-from services.question_service import QuestionService, get_question_service
+from core.schemas import QuestionRead, QuestionCreate, QuestionWithAnswers
+from core.services.question_service import QuestionService, get_question_service
 
 router = APIRouter(
     prefix=settings.api.questions,
