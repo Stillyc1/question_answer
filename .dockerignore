@@ -1,0 +1,13 @@
+__pycache__
+*.pyc
+.pytest_cache
+.coverage
+.git
+.idea
+.vscode
+.env
+*.log
+dist/
+build/
+venv/
+.docker-compose.override.yml
