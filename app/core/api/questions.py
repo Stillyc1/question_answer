@@ -6,6 +6,8 @@ from app.core.services.question_service import (QuestionService,
                                             get_question_service)
 from fastapi import APIRouter, Depends, HTTPException, Path, status
 
+from app.logger import api_logger
+
 router = APIRouter(
     prefix=settings.api.questions,
     tags=["questions"],
@@ -23,6 +25,7 @@ async def get_questions(
 ):
     """Получить список вопросов"""
     question = await question_service.get_all_questions()
+    api_logger.info(f"Список вопросов получен! Кол-во {len(question)} шт",)
     return question
 
 
@@ -38,6 +41,7 @@ async def create_question(
 ):
     """Создать новый вопрос"""
     question = await question_service.create_question(question_data)
+    api_logger.info(f"Создан вопрос - ID {question.id}",)
     return question
 
 
@@ -53,7 +57,9 @@ async def get_question_by_id(
 ):
     question = await service.get_question_by_id(question_id)
     if not question:
+        api_logger.warning(f"Вопрос не найден по ID {question_id}. ")
         raise HTTPException(status_code=404, detail="Вопрос не найден.")
+    api_logger.info(f"Вопрос найден! ID {question_id}")
     return question
 
 
@@ -67,5 +73,7 @@ async def delete_question(
     """Удалить вопрос по ID."""
     question = await question_service.delete_question(question_id=question_id)
     if not question:
+        api_logger.warning(f"Вопрос не найден, для удаления ID {question_id}")
         raise HTTPException(status_code=404, detail="Вопрос не найден.")
+    api_logger.info(f"Удалён вопрос ID {question_id}")
     return question

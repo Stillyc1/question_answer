@@ -6,6 +6,8 @@ from app.core.services import AnswerService, get_answer_service
 from fastapi import APIRouter, Depends, HTTPException, Path
 from starlette import status
 
+from app.logger import api_logger
+
 router = APIRouter(
     prefix=settings.api.answers,
     tags=["answers"],
@@ -28,6 +30,7 @@ async def create_answer(
     answer = await answer_service.create_answer(
         question_id=question_id, answer_data=answer_data
     )
+    api_logger.info(f"Создан ответ (ID {answer.id}) на вопрос (ID {question_id})")
     return answer
 
 
@@ -44,7 +47,9 @@ async def get_answer(
     """Получить ответ по ID."""
     answer = await answer_service.get_answer_by_id(answer_id=answer_id)
     if not answer:
+        api_logger.warning(f"Ответ с ID {answer_id} не найден")
         raise HTTPException(status_code=404, detail="Ответ не найден.")
+    api_logger.info(f"Получен ответ (ID {answer_id})")
     return answer
 
 
@@ -58,5 +63,7 @@ async def delete_answer(
     """Удалить ответ по ID."""
     answer = await answer_service.delete_answer(answer_id=answer_id)
     if not answer:
+        api_logger.warning(f"Ответ с ID {answer_id} не найден")
         raise HTTPException(status_code=404, detail="Ответ не найден.")
+    api_logger.info(f"Удален ответ (ID {answer_id})")
     return answer

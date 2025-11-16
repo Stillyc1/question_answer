@@ -7,6 +7,8 @@ from fastapi import Depends, HTTPException
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.logger import services_logger
+
 
 class AnswerService:
     def __init__(self, answer_repo: AnswerRepository):
@@ -23,6 +25,7 @@ class AnswerService:
                 text=answer_data.text,
             )
         except IntegrityError:
+            services_logger.error(f"Передан не существующий ID {question_id} вопроса.")
             raise HTTPException(status_code=404, detail="Вопрос не найден.")
         return AnswerRead.model_validate(result)
 
